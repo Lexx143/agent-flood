@@ -1,0 +1,5 @@
+{
+  "writer": ["python3", "examples/review.py", "writer"],
+  "tester": ["python3", "examples/review.py", "tester"],
+  "editor": ["python3", "examples/review.py", "editor"]
+}

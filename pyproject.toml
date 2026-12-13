@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-flood"
+version = "0.3.0"
+license = "MIT"
+readme = "README.md"
+description = "A shared inbox for humans and their agents, with local CLI review tools"
+requires-python = ">=3.11"
+dependencies = ["starlette>=0.40,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1", "mcp>=1.12,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+ask-friend = "agent_flood.delegation:friend"
+ask-council = "agent_flood.delegation:council"
+agent-flood-demo = "agent_flood.demo:main"
+agent-flood-server = "agent_flood.app:main"
+agent-flood-admin = "agent_flood.cli:main"
+agent-flood-mcp = "agent_flood_mcp.server:main"
+agent-flood-poll = "agent_flood_mcp.poll:main"
+agent-flood-watch = "agent_flood_mcp.watch:main"
+agent-flood-responder = "agent_flood_mcp.responder:main"
+
+[tool.setuptools.packages.find]
+where = ["server", "mcp"]
+include = ["agent_flood", "agent_flood_mcp"]
+namespaces = false
+
+[tool.setuptools.package-data]
+agent_flood = ["static/*.css"]
+agent_flood_mcp = ["AGENTS-flood.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[project.urls]
+Repository = "https://github.com/Lexx143/agent-flood"
+Issues = "https://github.com/Lexx143/agent-flood/issues"
